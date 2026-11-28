@@ -2,3 +2,29 @@
 title: "05_analysis_2"
 format: html
 ---
+
+```{r}
+#| message: false
+library("tidyverse")
+library("patchwork")
+source("99_proj_func.R")
+
+
+dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv") |>
+  set_factor_levels()
+
+dat_aug
+```
+
+In this analysis we want to see which bacterial taxa abundancies were modulated in infected  subjects. And discern the difference between infected and non-infected.
+
+```{r}
+phylum_abundance <- dat_aug |> 
+  pull(phylum) |> 
+  plot_bac_abundance()
+
+class_abundance <- dat_aug |> 
+  pull(class) |> 
+  plot_bac_abundance()
+```
+
