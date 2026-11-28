@@ -1,0 +1,185 @@
+/*-- scss:defaults --*/
+
+// Palette
+$bg: #14273f;          // background of every slide
+$bg-card: #1f3a5f;     // boxes on top of the background
+$text: #f2f5f8;        // main text
+$accent: #4fd1a5;      // titles' line, highlights
+$highlight: #ffc857;   // bold text and key numbers
+$code-col: #ffb37a;    // inline code
+
+// Apply the palette
+$body-bg: $bg;
+$body-color: $text;
+$link-color: $accent;
+$presentation-heading-color: #ffffff;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 42px;
+$code-color: $code-col;
+$code-bg: transparent;
+
+/*-- scss:rules --*/
+
+// Slide titles with an accent line underneath
+.reveal h2 {
+  border-bottom: 4px solid $accent;
+  padding-bottom: 0.15em;
+  margin-bottom: 0.6em;
+}
+
+// Title slide
+#title-slide .title {
+  color: #ffffff;
+  font-size: 1.8em;
+}
+
+#title-slide .subtitle {
+  color: $accent;
+}
+
+#title-slide .quarto-title-author-name,
+#title-slide .date {
+  color: $text;
+}
+
+// Bold text stands out
+.reveal strong {
+  color: $highlight;
+}
+
+// Footer, slide number and menu button
+.reveal .footer,
+.reveal .slide-number,
+.reveal .slide-menu-button {
+  color: $text;
+  background-color: transparent;
+}
+
+// Tables
+.reveal table th {
+  background-color: $accent;
+  color: $bg;
+}
+
+.reveal table td {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.reveal table tr:nth-child(even) td {
+  background-color: $bg-card;
+}
+
+// Figures: white plots get rounded corners on the dark background
+.reveal img {
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+// Generic box
+.card {
+  background-color: $bg-card;
+  border-top: 6px solid $accent;
+  border-radius: 10px;
+  padding: 0.6em 1em;
+  font-size: 0.8em;
+}
+
+.card.join {
+  border-top-color: #7fb3ff;
+}
+
+.card.filter {
+  border-top-color: $code-col;
+}
+
+.card.new-vars {
+  border-top-color: $accent;
+}
+
+.card-title {
+  display: block;
+  margin-bottom: 0.5em;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+// Augment slide: more air between boxes and between bullet points
+.augment .columns {
+  display: flex;
+  align-items: stretch;
+}
+
+.augment .column {
+  display: flex;
+}
+
+.augment .card {
+  padding: 0.9em 1.1em;
+  flex: 1;
+}
+
+.augment .card li {
+  margin-bottom: 0.55em;
+}
+
+.augment .output {
+  margin-top: 1.2em;
+  font-size: 0.75em;
+}
+
+.augment .output li {
+  margin-bottom: 0.3em;
+}
+
+// Big numbers
+.stat {
+  text-align: center;
+  background-color: $bg-card;
+  border-radius: 10px;
+  padding: 0.25em 0.2em;
+  margin-bottom: 0.4em;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.4em;
+  font-weight: 700;
+  color: $highlight;
+  line-height: 1.1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.5em;
+  color: $text;
+}
+
+// Description slide
+.description img {
+  max-height: 340px;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.description .takeaways {
+  margin-top: 0.4em;
+  font-size: 0.72em;
+}
+
+.description .takeaways li {
+  margin-bottom: 0.35em;
+}
+
+// Results slide: bigger title and more space before the figure
+.results h2 {
+  font-size: 2.2em;
+  margin-bottom: 0.9em;
+}
+
+.results img {
+  display: block;
+  margin: 0 auto;
+  max-height: 630px;
+}
