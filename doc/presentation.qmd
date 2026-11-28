@@ -1,5 +1,201 @@
 ---
-title: "presentation"
-format: html
+title: "SARS-CoV-2 variants and the nasopharyngeal microbiota"
+subtitle: "Group 27 · R for Bio Data Science (22100)"
+author: "Name 1, Name 2, Name 3, Name 4, Name 5"
+date: today
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-level: 2
+    slide-number: c/t
+    width: 1600
+    height: 900
+    embed-resources: true
+    footer: "Group 27 · R for Bio Data Science"
+    transition: fade
 ---
 
+## Introduction
+
+::: {.columns}
+
+::: {.column width="55%"}
+- SARS-CoV-2 infects the **nasopharynx**, home to its own bacterial community
+- Infection is linked to **dysbiosis** and local **inflammation**
+- Do different **variants** (Gamma, Lambda, Delta) alter the microbiota
+  differently?
+:::
+
+::: {.column width="45%"}
+::: {.card .new-vars}
+[Our aims]{.card-title}
+
+1. Clean and integrate the public data of the study
+2. Describe the cohort and data quality
+3. Reproduce and critically assess the key findings
+:::
+:::
+
+:::
+
+::: notes
+Speaker notes go here. Press "s" during the presentation to see them.
+:::
+
+## Data
+
+::: {.columns}
+
+::: {.column width="60%"}
+- Public dataset **GEO GSE311689** (Chile, 2021), from a bioRxiv preprint
+- **Three tables**, joined by sample and ASV IDs:
+  - ASV counts (16S rRNA sequencing)
+  - Taxonomy (SILVA)
+  - Sample metadata: age, sex, date, PCR result, variant, 4 cytokines
+:::
+
+::: {.column width="40%"}
+| Group | Samples |
+|---|---|
+| Negative | 71 |
+| Gamma | 86 |
+| Lambda | 76 |
+| Delta | 62 |
+:::
+
+:::
+
+## Materials and Methods
+
+::: {.columns}
+
+::: {.column width="50%"}
+**Pipeline (tidyverse)**
+
+`01_load` → `02_clean` → `03_augment` → `04_describe` → `05/06_analysis`
+
+- Wide to long (`pivot_longer`)
+- Joins of the three tables
+- Alpha diversity computed with our own functions (`99_proj_func.R`)
+:::
+
+::: {.column width="50%"}
+**Quality control**
+
+- Problem samples flagged in `02_clean` (`qc_*` columns)
+- Decisions to exclude them taken and justified in `03_augment`
+- Every step writes its output to `data/`, so the whole project runs end to
+  end from `00_all.qmd`
+:::
+
+:::
+
+## Data cleaning: what we found
+
+- Swapped taxonomy columns (`Order` ↔ `Class`)
+- Broken text encoding in municipality names
+- **29 %** of all reads were not bacterial
+- 22 samples share **identical cytokine values** (likely copy-paste error)
+- Data do not match the preprint (300 vs 305 samples, different group sizes)
+
+## Data augmentation: building `03_dat_aug.tsv` {.augment}
+
+::: {.columns}
+
+::: {.column width="30%"}
+::: {.card .join}
+[1 · Join]{.card-title}
+
+- ASV counts + taxonomy, by `asv_id`
+- \+ sample metadata, by `sample_id`
+- \+ read QC and diversity per sample
+:::
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="30%"}
+::: {.card .filter}
+[2 · Filter]{.card-title}
+
+- **34 %** of reads removed (host, unassigned, chloroplast, mitochondria)
+- **4** samples with < 1000 bacterial reads
+- **1** sample labelled Negative *and* Delta
+:::
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="30%"}
+::: {.card .new-vars}
+[3 · New variables]{.card-title}
+
+- Relative abundance per ASV
+- Alpha diversity (5 indices)
+- log10 of the 4 cytokines
+- Month and age group
+:::
+:::
+
+:::
+
+::: {.output}
+- **Result:** one tidy dataset with one row per sample and ASV
+- **295 samples × 232 bacterial ASVs** = 68,440 rows × 37 columns
+:::
+
+## Data description {.description}
+
+::: {.columns}
+
+::: {.column width="48%"}
+::: {.stat}
+[295]{.stat-value}
+[samples after filtering]{.stat-label}
+:::
+
+![](../results/04_key_plot_1.png)
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+::: {.stat}
+[10 % vs ~40 %]{.stat-value}
+[host DNA: negative vs positive (median)]{.stat-label}
+:::
+
+![](../results/04_key_plot_2.png)
+:::
+
+:::
+
+::: {.takeaways}
+- **Unbalanced sampling over time:** negatives only from June, no Lambda in
+  August, so variant effects may be confounded with sampling month
+- **4× more host DNA in infected samples:** fewer bacterial reads left
+  (median ~5,000 vs ~7,800)
+- Groups are **comparable in age** (median 37–43 years)
+:::
+
+## Results {.results}
+
+![](../results/05_key_plot_1.png){height="630"}
+
+## Results: analysis 2
+
+Add the key plot of the second analysis here:
+
+`![](../results/06_key_plot_1.png){.r-stretch}`
+
+## Discussion and conclusions
+
+- Infection does **not change richness**, but increases **evenness**:
+  the dominance of *Pseudomonas* in negative samples is broken
+- No clear differences **between variants**
+- **Limitations**: variant is confounded with sampling month; more host DNA
+  in positive samples; inconsistencies between the data and the preprint
+- Our figure agrees with the preprint's Figure 1, **not** with its text
