@@ -187,9 +187,7 @@ Speaker notes go here. Press "s" during the presentation to see them.
 
 ## Results: analysis 2
 
-Add the key plot of the second analysis here:
-
-`![](../results/06_key_plot_1.png){.r-stretch}`
+![](../results/06_bacterial_abundance_plot.png){.r-stretch}
 
 ## Discussion and conclusions
 
