@@ -1,6 +1,9 @@
 ---
 title: "02_clean"
-format: html
+format: 
+  html: 
+    embed-resources: true
+editor: visual
 ---
 
 ## Load libraries
@@ -8,6 +11,15 @@ format: html
 ```{r}
 #| message: false
 library("tidyverse")
+library("dplyr")
+```
+
+## Load data
+
+```{r}
+asv_raw <- read_tsv(file = "../data/01_dat_load_asv.tsv", show_col_types = FALSE)
+tax_raw <- read_tsv(file = "../data/01_dat_load_tax.tsv", show_col_types = FALSE)
+meta_raw <- read_tsv(file = "../data/01_dat_load_meta.tsv", show_col_types = FALSE)
 ```
 
 # 1. Sample meta
@@ -93,7 +105,7 @@ meta_clean <- meta_clean |>
 
 ```{r}
 meta_clean |>
-  count(result, variant)
+  dplyr::count(result, variant)
 
 meta_clean <- meta_clean |>
   mutate(qc_label_mismatch = (result == "Negative") != (variant == "Negative"))
@@ -148,7 +160,7 @@ tax_raw |>
   head()
 
 tax_clean <- tax_raw |>
-  rename(class = Order,
+  dplyr::rename(class = Order,
          order = Class) |>
   rename_with(.fn = str_to_lower)
 ```
@@ -167,7 +179,7 @@ tax_clean <- tax_clean |>
   select(asv_id, kingdom:species)
 
 tax_clean |>
-  count(kingdom)
+  dplyr::count(kingdom)
 ```
 
 # 3. ASV count table
