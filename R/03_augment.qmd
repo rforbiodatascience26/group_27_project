@@ -1,6 +1,9 @@
 ---
 title: "03_augment"
-format: html
+format: 
+  html: 
+    embed-resources: true
+editor: visual
 ---
 
 ## Load libraries
@@ -9,6 +12,14 @@ format: html
 #| message: false
 library("tidyverse")
 source("99_proj_func.R")
+```
+
+## Load data
+
+```{r}
+meta_clean <- read_tsv(file = "../data/02_dat_clean_meta.tsv", show_col_types = FALSE)
+tax_clean <- read_tsv(file = "../data/02_dat_clean_tax.tsv", show_col_types = FALSE)
+asv_clean <- read_tsv(file = "../data/02_dat_clean_asv.tsv", show_col_types = FALSE)
 ```
 
 # 1. Sample metadata
@@ -51,7 +62,7 @@ meta_aug <- meta_aug |>
                          labels = c("0-18", "19-40", "41-65", "66+")))
 
 meta_aug |>
-  count(month, variant) |>
+  dplyr::count(month, variant) |>
   pivot_wider(names_from = variant, values_from = n, values_fill = 0)
 ```
 
@@ -216,11 +227,11 @@ dat_aug |>
 # Samples per group after filtering
 dat_aug |>
   distinct(sample_id, variant) |>
-  count(variant)
+  dplyr::count(variant)
 
 # One row per sample and ASV
 dat_aug |>
-  count(sample_id, asv_id) |>
+  dplyr::count(sample_id, asv_id) |>
   filter(n > 1) |>
   nrow()
 ```
