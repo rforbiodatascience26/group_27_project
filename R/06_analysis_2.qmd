@@ -39,7 +39,7 @@ phylum_abundance <- dat_aug |>
     legend.key.size = unit(0.1, "cm")
   )
 
-#Finds the most abundant genera because the plot would be to cluttered if not
+#Finds the most abundant genera because the plot would be too cluttered if not
 top_genera <- dat_aug |>
   group_by(genus) |>
   summarise(total = sum(rel_abund, na.rm = TRUE)) |>
@@ -73,7 +73,6 @@ genus_abundance <-  dat_aug |>
     legend.key.size = unit(0.1, "cm")
   )
 
-genus_abundance
 bacterial_abundance_plot <-(phylum_abundance/genus_abundance) +
   plot_annotation(title = "Taxonomic Profiling",
                   subtitle = "The profiling shows a clear difference between the bacterial abundance in positive and negative samples.")
@@ -83,6 +82,4 @@ ggsave(filename = "../results/06_bacterial_abundance_plot.png",
        width = 9,
        height = 8,
        dpi = 300)
-
-bacterial_abundance_plot
 ```
