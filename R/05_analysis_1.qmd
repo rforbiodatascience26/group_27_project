@@ -22,7 +22,7 @@ source("99_proj_func.R")
 ## Load data
 
 ```{r}
-dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv") |>
+dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE) |>
   set_factor_levels()
 ```
 
