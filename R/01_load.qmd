@@ -1,6 +1,9 @@
 ---
 title: "01_load"
-format: html
+format: 
+  html: 
+    embed-resources: true
+editor: visual
 ---
 
 ## Load libraries
