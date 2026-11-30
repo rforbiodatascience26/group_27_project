@@ -14,7 +14,7 @@ dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv") |>
   set_factor_levels()
 ```
 
-In this analysis we want to see which bacterial taxa abundancies were modulated in infected  subjects. And discern the difference between infected and non-infected.
+In this analysis we want to see which bacterial taxa abundancies were modulated in infected subjects. And discern the difference between infected and non-infected.
 
 ```{r}
 phylum_abundance <- dat_aug |> 
@@ -39,9 +39,20 @@ phylum_abundance <- dat_aug |>
     legend.key.size = unit(0.1, "cm")
   )
 
+#Finds the most abundant genera because the plot would be to cluttered if not
+top_genera <- dat_aug |>
+  group_by(genus) |>
+  summarise(total = sum(rel_abund, na.rm = TRUE)) |>
+  slice_max(total, n = 11) |>
+  pull(genus)
 
-class_abundance <-  dat_aug |> 
-  ggplot(aes(x = variant, fill = class, weight = rel_abund)) +
+
+genus_abundance <-  dat_aug |>
+  mutate(
+    genus = if_else(genus %in% top_genera, as.character(genus), "Other"),
+    genus = factor(genus, levels = c(top_genera, "Other"))
+  ) |> 
+  ggplot(aes(x = variant, fill = genus, weight = rel_abund)) +
   geom_bar(position = "fill", width = 0.75, colour = "black", linewidth = 0.2) +
   scale_y_continuous(
     labels = scales::percent,
@@ -51,7 +62,7 @@ class_abundance <-  dat_aug |>
   labs(
     x = NULL,
     y = "Relative abundance",
-    fill = "Class"
+    fill = "Genus"
   ) +
   theme_minimal(base_size = 13) +
   theme(
@@ -62,8 +73,8 @@ class_abundance <-  dat_aug |>
     legend.key.size = unit(0.1, "cm")
   )
 
-
-bacterial_abundance_plot <-(phylum_abundance/class_abundance) +
+genus_abundance
+bacterial_abundance_plot <-(phylum_abundance/genus_abundance) +
   plot_annotation(title = "Taxonomic Profiling",
                   subtitle = "The profiling shows a clear difference between the bacterial abundance in positive and negative samples.")
 
@@ -72,5 +83,6 @@ ggsave(filename = "../results/06_bacterial_abundance_plot.png",
        width = 9,
        height = 8,
        dpi = 300)
-```
 
+bacterial_abundance_plot
+```
