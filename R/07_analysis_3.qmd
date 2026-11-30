@@ -1,6 +1,9 @@
 ---
 title: "05_analysis_3"
-format: html
+format: 
+  html: 
+    embed-resources: true
+editor: visual
 ---
 
 ## Aim
@@ -22,6 +25,7 @@ library(patchwork)
 Plotting the data triggered a warning saying that the data contained an invalid or missing value. To find out what exactly caused the warning a summary of the data was made. From the summary it was identified that log12_il2 and log10_il1ra had NAs. Consequently, the affected rows were removed/filtered inside the specific plot that uses log10_il2 or log10_il1ra.
 
 ```{r}
+dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 dat_unique <- dat_aug |> 
   distinct(sample_id, variant, log10_tnf_a, log10_il2, log10_il1ra, log10_ifn_g) 
 ```
@@ -127,7 +131,11 @@ key_plot_cytokine <- (plot_tnf_a | plot_il_2) /
     subtitle = "Relative expression by SARS-CoV-2 variant (log10 scale)"
   )
 
-
-
 key_plot_cytokine
+
+ggsave(filename = "../results/07_key_plot_3.png",
+       plot = key_plot_cytokine,
+       width = 9,
+       height = 8,
+       dpi = 300)
 ```
