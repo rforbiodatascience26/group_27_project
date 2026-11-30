@@ -3,6 +3,10 @@ title: "05_analysis_3"
 format: html
 ---
 
+## Aim
+
+This analysis investigates the relative expression of cytokines, specifically TNF-α, IL-2, IL-1Ra, and IFN-γ across SARS-CoV-2 variants of concern, namely Alpha, Beta, Gamma, and Delta.
+
 ## Load libraries
 
 ```{r}
@@ -18,12 +22,12 @@ library(patchwork)
 Plotting the data triggered a warning saying that the data contained an invalid or missing value. To find out what exactly caused the warning a summary of the data was made. From the summary it was identified that log12_il2 and log10_il1ra had NAs. Consequently, the affected rows were removed/filtered inside the specific plot that uses log10_il2 or log10_il1ra.
 
 ```{r}
-summary(dat_unique)
+dat_unique <- dat_aug |> 
+  distinct(sample_id, variant, log10_tnf_a, log10_il2, log10_il1ra, log10_ifn_g) 
 ```
 
 ```{r}
-dat_unique <- dat_aug |> 
-  distinct(sample_id, variant, log10_tnf_a, log10_il2, log10_il1ra, log10_ifn_g) 
+summary(dat_unique)
 ```
 
 ## Variant-dependent Cytokine Expression
