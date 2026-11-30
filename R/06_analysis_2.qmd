@@ -1,6 +1,9 @@
 ---
 title: "05_analysis_2"
-format: html
+format: 
+  html: 
+    embed-resources: true
+editor: visual
 ---
 
 ```{r}
