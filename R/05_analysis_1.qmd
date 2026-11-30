@@ -1,19 +1,14 @@
 ---
 title: "05_analysis_1"
-format: html
----
-
----
-title: "05 - Analysis 1: Alpha diversity"
-format: html
+format: 
+  html: 
+    embed-resources: true
+editor: visual
 ---
 
 ## Aim
 
-Recreate Figure 1 of the study: alpha diversity of the nasopharyngeal
-microbiota in SARS-CoV-2 negative samples and in each variant group, measured
-with four indices (Chao1, Observed, Shannon and Simpson). The four plots are
-combined into one 2 x 2 figure with patchwork.
+Recreate Figure 1 of the study: alpha diversity of the nasopharyngeal microbiota in SARS-CoV-2 negative samples and in each variant group, measured with four indices (Chao1, Observed, Shannon and Simpson). The four plots are combined into one 2 x 2 figure with patchwork.
 
 ## Load libraries
 
@@ -31,8 +26,7 @@ dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv") |>
   set_factor_levels()
 ```
 
-The diversity indices were computed per sample in `03_augment`, so we keep one
-row per sample.
+The diversity indices were computed per sample in `03_augment`, so we keep one row per sample.
 
 ```{r}
 alpha_div <- dat_aug |>
@@ -131,8 +125,7 @@ plot_simpson
 
 ## Combine the four plots
 
-With patchwork, `|` places plots side by side and `/` stacks them, so
-`(A | B) / (C | D)` gives a 2 x 2 square.
+With patchwork, `|` places plots side by side and `/` stacks them, so `(A | B) / (C | D)` gives a 2 x 2 square.
 
 ```{r}
 #| fig-width: 9
@@ -154,7 +147,6 @@ ggsave(filename = "../results/05_key_plot_1.png",
 ```
 
 ## Medians per group
-
 
 ```{r}
 alpha_div |>
