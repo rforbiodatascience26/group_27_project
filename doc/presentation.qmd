@@ -167,21 +167,25 @@ Speaker notes go here. Press "s" during the presentation to see them.
 
 ## Results {.results}
 
-![](../results/05_key_plot_1.png){height="630"}
+::: {.columns}
 
-## Results: Bacterial Abundance and Cytokine Expression
-
-:::: {.columns}
-
-::: {.column width="50%"}
-![](../results/06_bacterial_abundance_plot.png){width="100%"}
+::: {.column width="48%"}
+![](../results/05_key_plot_1.png)
 :::
 
-::: {.column width="50%"}
-![](../results/07_key_plot_3.png){width="100%"}
+::: {.column width="4%"}
 :::
 
-::::
+::: {.column width="48%"}
+![](../results/06_bacterial_abundance_plot.png)
+:::
+
+:::
+
+## Results: cytokine expression {.figure-slide}
+
+
+![](../results/07_key_plot_3.png){.nostretch fig-align="center" height="700"}
 
 ## Discussion and conclusions
 
