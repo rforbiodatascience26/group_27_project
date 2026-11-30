@@ -1,53 +1,37 @@
 ---
 title: "04_describe"
-format: html
-editor: 
-  markdown: 
-    wrap: 72
+format: 
+  html: 
+    embed-resources: true
+editor: visual
 ---
 
 ## Load libraries
 
 ```{r}
 #| message: false
+library("tidyverse")
 library("table1")
 library("broom")      
 library("cowplot")
+source("99_proj_func.R")
+```
+
+## Load data
+
+```{r}
+meta_clean <- read_tsv(file = "../data/02_dat_clean_meta.tsv", show_col_types = FALSE)
+dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
+meta_aug <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 ```
 
 ## Data Description
 
-The taxamony, meta, as well as the ASV dataset were sourced from the GEO
-series GSE311689, a study by the Biological Networks Laboratory at the
-University of San Sebastian. The study, titled "SARS-CoV-2
-Variant-Dependent Alterations in Nasopharyngeal Microbiota and Host
-Inflammatory Response" and published on the 30th of January 2026, aimed
-to characterize variant-associatiod changes in nasopharyngeal microbial
-communities during SARS-CoV-2 infection. For this study 300
-nasopharyngeal swabs were collected in Chile between April 2021 and
-August 2021 for SARS-CoV-2 diagnosis and variant identification. The
-cytokine expression was quantified by RT-qPCR and variants (Gamma,
-Lambda, Delta) were determined using Hydrolusys Probe-based assays.
-Bacterial community profiling was performed by sequencing the V3-V4
-region of the 16S rRNA gene using Illumina MiSeq technology. Amplicon
-sequence variants (ASV) were identified by processing raw sequencing
-reads using the DADA2 pipeline.
+The taxamony, meta, as well as the ASV dataset were sourced from the GEO series GSE311689, a study by the Biological Networks Laboratory at the University of San Sebastian. The study, titled "SARS-CoV-2 Variant-Dependent Alterations in Nasopharyngeal Microbiota and Host Inflammatory Response" and published on the 30th of January 2026, aimed to characterize variant-associatiod changes in nasopharyngeal microbial communities during SARS-CoV-2 infection. For this study 300 nasopharyngeal swabs were collected in Chile between April 2021 and August 2021 for SARS-CoV-2 diagnosis and variant identification. The cytokine expression was quantified by RT-qPCR and variants (Gamma, Lambda, Delta) were determined using Hydrolusys Probe-based assays. Bacterial community profiling was performed by sequencing the V3-V4 region of the 16S rRNA gene using Illumina MiSeq technology. Amplicon sequence variants (ASV) were identified by processing raw sequencing reads using the DADA2 pipeline.
 
 ## Cohort Definition
 
-The study cohort comprises 300 nasopharyngeal swab samples stratified
-into SARS-CoV-2-negative controls ($n = 71$, 23.7%) and three SARS-CoV-2
-variant groups: Gamma ($n = 88$, 29.3%), Lambda ($n = 78$, 26.0%), and
-Delta ($n = 63$, 21.0%). Overall, gender is evenly distributed with 145
-females (48.3%) and 155 males (51.7%), though sex proportions vary
-across groups—ranging from 38.6% female in Gamma to 60.3% female in
-Delta. Patient age spans from 0 to 100 years, with a cohort-wide median
-of 40.0 years (mean 43.1 $\pm$ 24.5 years) and comparable median ages
-across all four groups (37.0 to 41.5 years). Geographically, samples
-originate from 14 municipalities (*comunas*) within the Santiago
-Metropolitan Region, with the majority collected in San Bernardo
-($n = 96$, 32.0%), La Florida ($n = 84$, 28.0%), El Bosque ($n = 53$,
-17.7%), and Pedro Aguirre Cerda ($n = 32$, 10.7%).
+The study cohort comprises 300 nasopharyngeal swab samples stratified into SARS-CoV-2-negative controls ($n = 71$, 23.7%) and three SARS-CoV-2 variant groups: Gamma ($n = 88$, 29.3%), Lambda ($n = 78$, 26.0%), and Delta ($n = 63$, 21.0%). Overall, gender is evenly distributed with 145 females (48.3%) and 155 males (51.7%), though sex proportions vary across groups—ranging from 38.6% female in Gamma to 60.3% female in Delta. Patient age spans from 0 to 100 years, with a cohort-wide median of 40.0 years (mean 43.1 $\pm$ 24.5 years) and comparable median ages across all four groups (37.0 to 41.5 years). Geographically, samples originate from 14 municipalities (*comunas*) within the Santiago Metropolitan Region, with the majority collected in San Bernardo ($n = 96$, 32.0%), La Florida ($n = 84$, 28.0%), El Bosque ($n = 53$, 17.7%), and Pedro Aguirre Cerda ($n = 32$, 10.7%).
 
 ```{r}
 meta_clean |>
@@ -59,50 +43,22 @@ meta_clean |>
 
 ## Confounding variables
 
-Nasopharyngeal swabs were collected in Chile between April and August
-2021. Temporal distribution was uneven across groups, with no
-SARS-CoV-2-negative control samples collected during April and May,
-indicating potential confounding by sampling time. Because our goal is
-to characterize SARS-CoV-2 variant-dependent changes in the
-nasopharyngeal microbiota, the absence of SARS-CoV-2-negative controls
-during April and May prevents a direct baseline comparison of how the
-infected microbiota shifted relative to an uninfected state during those
-months. By removing the months April and May the confounder can be
-avoided,
+Nasopharyngeal swabs were collected in Chile between April and August 2021. Temporal distribution was uneven across groups, with no SARS-CoV-2-negative control samples collected during April and May, indicating potential confounding by sampling time. Because our goal is to characterize SARS-CoV-2 variant-dependent changes in the nasopharyngeal microbiota, the absence of SARS-CoV-2-negative controls during April and May prevents a direct baseline comparison of how the infected microbiota shifted relative to an uninfected state during those months. By removing the months April and May the confounder can be avoided,
 
 ```{r}
 meta_aug |>
   count(month, variant) |>
   pivot_wider(names_from = variant, values_from = n, values_fill = 0)
-
-```
-
-## Sequencing quality and depth
-
-```{r}
-qc_reads
 ```
 
 ## Plots to make the description section easier to visualize
 
-## Load libraries
-
 ```{r}
-#| message: false
-library("tidyverse")
-source("99_proj_func.R")
-```
-
-## Load data
-
-```{r}
-dat_aug <- read_tsv(file = "../data/03_dat_aug.tsv") |>
+dat_aug |>
   set_factor_levels()
 ```
 
-`03_dat_aug.tsv` has one row per sample and ASV. Sample-level variables
-(metadata, cytokines, read QC and diversity) are repeated in every row
-of a sample, so for describing the samples we keep one row per sample.
+`03_dat_aug.tsv` has one row per sample and ASV. Sample-level variables (metadata, cytokines, read QC and diversity) are repeated in every row of a sample, so for describing the samples we keep one row per sample.
 
 ```{r}
 dat_samples <- dat_aug |>
@@ -181,9 +137,7 @@ dat_samples |>
 
 # 2. When the samples were collected
 
-The variants circulated at different times, so sampling date may be
-confounded with variant. This plot shows how the groups are distributed
-over the sampling period.
+The variants circulated at different times, so sampling date may be confounded with variant. This plot shows how the groups are distributed over the sampling period.
 
 ```{r}
 dat_samples |>
@@ -234,8 +188,7 @@ dat_samples |>
 
 ## 3.2 Non-bacterial reads
 
-Eukaryotic (host), unassigned, chloroplast and mitochondrial reads were
-removed in `03_augment`. Their share differs a lot between samples.
+Eukaryotic (host), unassigned, chloroplast and mitochondrial reads were removed in `03_augment`. Their share differs a lot between samples.
 
 ```{r}
 dat_samples |>
@@ -290,9 +243,7 @@ dat_samples |>
 
 ## 4.2 Why a log scale
 
-Cytokine values span many orders of magnitude, so on a linear scale
-almost all samples pile up near zero. On a log10 scale the distributions
-become interpretable.
+Cytokine values span many orders of magnitude, so on a linear scale almost all samples pile up near zero. On a log10 scale the distributions become interpretable.
 
 ```{r}
 cytokines_long <- dat_samples |>
@@ -364,8 +315,7 @@ dat_aug |>
 
 ## 5.2 Most abundant phyla and genera
 
-Mean relative abundance across all samples (each sample weighs the
-same).
+Mean relative abundance across all samples (each sample weighs the same).
 
 ```{r}
 dat_aug |>
